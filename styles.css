@@ -125,3 +125,12 @@ main > :last-child {
         grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
     }
 }
+
+/* A bottle stands in the middle of the post, close to the text above it
+   and far from the text below, so it clearly goes with the text above. */
+.bottle {
+    display: block;
+    margin: 3rem auto 10rem;
+    width: auto;
+    height: 45rem;
+}
