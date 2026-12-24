@@ -1,0 +1,15 @@
+{{/*
+A bottle, large, in the middle of the page. Put it in a post where the
+bottle should stand, saying which picture to show:
+{{< bottle "images/polyana-kvasova.png" >}}
+*/}}
+
+{{ $name := .Get 0 }}
+{{ $picture := .Page.Resources.Get $name }}
+{{ if not $picture }}
+{{ errorf "%s: bottle found no picture named %v" .Position $name }}
+{{ end }}
+
+{{/* Quality 90, because at 80 a white background gets faint grey specks */}}
+{{ $bottle := $picture.Resize "x900 webp q90" }}
+<img class="bottle" src="{{ $bottle.RelPermalink }}" width="{{ $bottle.Width }}" height="{{ $bottle.Height }}">
