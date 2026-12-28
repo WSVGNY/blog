@@ -131,6 +131,23 @@ main > :last-child {
 .bottle {
     display: block;
     margin: 3rem auto 10rem;
-    width: auto;
-    height: 45rem;
+    /* a link to the bottle stops this far above it, which leaves room for
+       its name and about ten lines of text */
+    scroll-margin-top: 28rem;
+}
+
+/* Small bottles, side by side in rows, as many as fit, from one side of the
+   text to the other. The bottles of a row stand on the same floor. */
+.bottles-grid {
+    margin: 3rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 4rem);
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+}
+
+.bottles-grid img {
+    display: block;
+    margin: 0 auto;
 }
