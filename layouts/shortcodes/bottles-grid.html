@@ -1,0 +1,18 @@
+{{/*
+Every bottle of the post, small, side by side, in the order they come in
+the post. Clicking one goes down to the big one: {{< bottles-grid >}}
+*/}}
+
+<div class="bottles-grid">
+    {{/* The grid comes before the bottles, so it looks for them in the post's text */}}
+    {{ range findRESubmatch `{{<\s*bottle\s+"(.+?)"\s*>}}` .Page.RawContent }}
+    {{ $name := index . 1 }}
+    {{ with $.Page.Resources.Get $name }}
+    {{/* A quarter of the picture, shown at half that size, so it is sharp */}}
+    {{ $small := .Resize (printf "%dx webp q90" (div .Width 4)) }}
+    <a href="#{{ path.BaseName $name }}">
+        <img src="{{ $small.RelPermalink }}" width="{{ div $small.Width 2 }}" height="{{ div $small.Height 2 }}">
+    </a>
+    {{ end }}
+    {{ end }}
+</div>

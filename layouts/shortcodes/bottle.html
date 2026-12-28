@@ -2,6 +2,11 @@
 A bottle, large, in the middle of the page. Put it in a post where the
 bottle should stand, saying which picture to show:
 {{< bottle "images/polyana-kvasova.png" >}}
+The picture's file name is also its link: #polyana-kvasova
+
+Bottles keep their real sizes next to each other, because every picture is
+made at the same scale: 30 pixels for 1 cm of the real bottle, on white,
+cropped to the bottle. A 27 cm bottle is 810 pixels tall.
 */}}
 
 {{ $name := .Get 0 }}
@@ -11,5 +16,7 @@ bottle should stand, saying which picture to show:
 {{ end }}
 
 {{/* Quality 90, because at 80 a white background gets faint grey specks */}}
-{{ $bottle := $picture.Resize "x900 webp q90" }}
-<img class="bottle" src="{{ $bottle.RelPermalink }}" width="{{ $bottle.Width }}" height="{{ $bottle.Height }}">
+{{ $bottle := $picture.Process "webp q90" }}
+
+{{/* Shown at half its size, so it is sharp on a phone or a Mac */}}
+<img class="bottle" id="{{ path.BaseName $name }}" src="{{ $bottle.RelPermalink }}" width="{{ div $bottle.Width 2 }}" height="{{ div $bottle.Height 2 }}">
