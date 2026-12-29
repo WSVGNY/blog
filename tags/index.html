@@ -27,8 +27,9 @@
         const desktopSize = window.matchMedia('(min-width: 550px)');
 
         const lightbox = new PhotoSwipeLightbox({
-            gallery: '.pswp-gallery',
-            children: 'a',
+            
+            gallery: '.post',
+            children: 'a[data-pswp-width]',
             showAnimationDuration: 200,
             hideAnimationDuration: 200,
             imageClickAction: 'close',
