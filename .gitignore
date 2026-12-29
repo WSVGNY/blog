@@ -15,5 +15,6 @@ hugo.linux
 # Post images
 /content/**/images/
 /_local/
-# Claude desktop app preview config
-/.claude/
+# Claude files for this Mac only
+/.claude/settings.local.json
+/.claude/worktrees/

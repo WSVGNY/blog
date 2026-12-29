@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hugo",
+      "runtimeExecutable": "hugo",
+      "runtimeArgs": [
+        "server",
+        "--port",
+        "1313",
+        "--renderToMemory",
+        "-D"
+      ],
+      "port": 1313
+    }
+  ]
+}
