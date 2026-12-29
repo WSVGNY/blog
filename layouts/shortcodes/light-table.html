@@ -17,8 +17,7 @@ should go, saying which pictures to show: {{< light-table "images/*" >}}
 {{ errorf "%s: light-table found no pictures matching %q" .Position $pattern }}
 {{ end }}
 
-{{/* The sheet is one gallery, so the big view can go from one picture to the next */}}
-<div class="contact-sheet pswp-gallery">
+<div class="contact-sheet">
     {{ range $pictures }}
     {{/* Some cameras store a tall picture on its side; this turns it upright. */}}
     {{ $upright := .Filter images.AutoOrient }}

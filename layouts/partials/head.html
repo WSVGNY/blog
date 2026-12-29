@@ -29,8 +29,9 @@
         const desktopSize = window.matchMedia('(min-width: 550px)');
 
         const lightbox = new PhotoSwipeLightbox({
-            gallery: '.pswp-gallery',
-            children: 'a',
+            // the pictures of a post that open big, but not the links in its text
+            gallery: '.post',
+            children: 'a[data-pswp-width]',
             showAnimationDuration: 200,
             hideAnimationDuration: 200,
             imageClickAction: 'close',

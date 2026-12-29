@@ -126,28 +126,21 @@ main > :last-child {
     }
 }
 
-/* A bottle stands in the middle of the post, close to the text above it
-   and far from the text below, so it clearly goes with the text above. */
+/* A bottle on the left, its review on the right. The bottles share one
+   column, so the reviews line up. */
 .bottle {
-    display: block;
-    margin: 3rem auto 10rem;
-    /* a link to the bottle stops this far above it, which leaves room for
-       its name and about ten lines of text */
-    scroll-margin-top: 28rem;
-}
-
-/* Small bottles, side by side in rows, as many as fit, from one side of the
-   text to the other. The bottles of a row stand on the same floor. */
-.bottles-grid {
     margin: 3rem 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, 4rem);
-    justify-content: space-between;
-    align-items: end;
+    grid-template-columns: 4rem 1fr;
     gap: 2rem;
+    align-items: center;
 }
 
-.bottles-grid img {
+.bottle img {
     display: block;
     margin: 0 auto;
+}
+
+.bottle p:last-child {
+    margin-bottom: 0;
 }
