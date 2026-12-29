@@ -1,7 +1,7 @@
 {{/*
-A bottle, small, next to its review. Clicking the bottle opens it big.
-Put the review between the two lines, saying which picture to show, and
-which one opens, for example the same bottle turning:
+This shows a small bottle next to its review. A click on the bottle opens a
+big picture. Write the review between the two lines. The first picture is the
+small bottle. The second picture opens in the popup:
 {{< bottle "images/name.png" "images/name-spin.webp" >}}
 
 **Name**
@@ -9,11 +9,10 @@ which one opens, for example the same bottle turning:
 Review.
 
 {{< /bottle >}}
-Without a second picture, the first one opens.
+The second picture is optional. Without it, the first picture opens.
 
-Bottles keep their real sizes next to each other, because every picture is
-made at the same scale: 30 pixels for 1 cm of the real bottle, cropped to
-the bottle, on a transparent background. A 27 cm bottle is 810 pixels tall.
+A big bottle looks bigger than a small bottle, because its picture is bigger.
+The pictures are cropped to the bottle. Their background is transparent.
 */}}
 
 {{ $name := .Get 0 }}

@@ -1,40 +1,27 @@
 ---
 name: bottle-pictures
-description: Turn a photo of a bottle into the two pictures a water review needs, a still one and a turning one. Use when adding a water to the Sparkling Water Review post, or redoing a bottle picture.
+description: This skill turns a photo of a bottle into a still picture and a turning picture. Use it when the user gives you a photo of a bottle.
 ---
 
-Make two files in `content/posts/0010-sparkling-water-review/images/`:
-`name.png`, the bottle, and `name-spin.webp`, the same bottle turning.
-`layouts/shortcodes/bottle.html` says how to use them.
+The user gives you only a photo. Do not ask for measurements. Make two files:
 
-Ask for the height of the bottle in cm, cap included, and the full-size photo.
+- `name.png` shows the bottle.
+- `name-spin.webp` shows the same bottle turning.
 
-## The still
+## Still picture
 
-- 30 pixels per cm of real bottle, so bottles keep their real sizes next to
-  each other. Never enlarge: if the photo has fewer pixels, ask for a better one.
-- Upright, cropped to the bottle, width and height multiples of 8.
-- Transparent around the bottle, with soft edges. No hand, no shadow.
-- Clear glass shows the room behind it. Make the glass neutral grey and smooth
-  the room away, but keep the reflections and the edges of the glass.
-- Trace the outline by eye, on zoomed crops with a grid over them.
-- Look at it on bright pink: leftover background doesn't show on white.
+- The bottle stands upright, even if it leans to a side or to the back in the
+  photo.
+- The background is transparent. Nothing else is in the picture.
+- A big bottle looks bigger than a small bottle. A 750 ml bottle is about 800
+  pixels tall.
+- Do not enlarge the photo.
+- Clear glass shows the room behind the bottle. Make that glass neutral grey.
 
-## The turning one
+## Turning picture
 
-- Same size and position as the still, and starts from the same view, because
-  it replaces the still when the popup opens.
-- 7.2 seconds a turn, looping.
-- Everything on the surface turns: label, cap ridges, marks in the glass, even
-  fingerprints. Reflections of light stay where they are. With only the label
-  turning it looks fake.
-- Move less than a quarter of the gap between cap ridges per frame, or they
-  flicker.
-- If there is no photo of the back, repeat the front label there, and say that
-  the back is made up.
-- Animated WebP, not GIF: a transparent GIF has jagged edges.
-
-## Before showing it
-
-- Restart the Hugo server: it can keep serving a picture you replaced.
-- These pictures are not in git. Copy the old ones before overwriting them.
+- Both pictures must have the same size, and the bottle must have the same
+  position in both. The first frame must match the still picture.
+- One turn has 72 frames and takes 7.2 seconds. The animation loops.
+- The whole bottle turns, not only the label.
+- Use an animated WebP. A transparent GIF has jagged edges.
