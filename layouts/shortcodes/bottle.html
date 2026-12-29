@@ -8,8 +8,8 @@ Tastes like medicine. 3/10
 {{< /bottle >}}
 
 Bottles keep their real sizes next to each other, because every picture is
-made at the same scale: 30 pixels for 1 cm of the real bottle, on white,
-cropped to the bottle. A 27 cm bottle is 810 pixels tall.
+made at the same scale: 30 pixels for 1 cm of the real bottle, cropped to
+the bottle, on a transparent background. A 27 cm bottle is 810 pixels tall.
 */}}
 
 {{ $name := .Get 0 }}
@@ -18,10 +18,9 @@ cropped to the bottle. A 27 cm bottle is 810 pixels tall.
 {{ errorf "%s: bottle found no picture named %v" .Position $name }}
 {{ end }}
 
-{{/* Quality 90, because at 80 a white background gets faint grey specks.
-     Both are shown at half their size, so they are sharp on a phone or a Mac. */}}
-{{ $big := $picture.Process "webp q90" }}
-{{ $small := $picture.Resize (printf "%dx webp q90" (div $picture.Width 4)) }}
+{{/* Both are shown at half their size, so they are sharp on a phone or a Mac */}}
+{{ $big := $picture.Process "webp q80" }}
+{{ $small := $picture.Resize (printf "%dx webp q80" (div $picture.Width 4)) }}
 
 <div class="bottle">
     <a href="{{ $big.RelPermalink }}" data-pswp-width="{{ div $big.Width 2 }}" data-pswp-height="{{ div $big.Height 2 }}">
