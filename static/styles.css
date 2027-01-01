@@ -127,13 +127,16 @@ main > :last-child {
 }
 
 /* A bottle on the left, its review on the right. The bottles share one
-   column, so the reviews line up. */
-.bottle {
+   column, so the reviews line up. The whole row is a link, but its text looks
+   like normal text. */
+a.bottle {
     margin: 3rem 0;
     display: grid;
     grid-template-columns: 4rem 1fr;
     gap: 2rem;
     align-items: center;
+    color: inherit;
+    text-decoration: none;
 }
 
 .bottle img {
